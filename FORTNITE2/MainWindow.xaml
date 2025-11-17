@@ -1,0 +1,208 @@
+﻿<Window x:Class="FORTNITE2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="FORTNITE - Iniciar sesión"
+        WindowStartupLocation="CenterScreen"
+        Width="1000" Height="700"
+        Background="#071022"
+        ResizeMode="NoResize"
+        >
+    <Window.Resources>
+        <!-- Gradiente de acento -->
+        <LinearGradientBrush x:Key="AccentGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#6D00FF" Offset="0.0"/>
+            <GradientStop Color="#00D1FF" Offset="1.0"/>
+        </LinearGradientBrush>
+
+        <!-- Estilo para TextBox -->
+        <Style TargetType="TextBox" x:Key="InputTextBox">
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="Margin" Value="0,6,0,6"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Background" Value="#111319"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#2A2F3A"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="0"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource AccentGradient}"/>
+                                <Setter TargetName="Bd" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect Color="#6D00FF" BlurRadius="12" ShadowDepth="0" Opacity="0.5"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Estilo para PasswordBox (corregido, sin BasedOn) -->
+        <Style TargetType="PasswordBox" x:Key="InputPasswordBox">
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="Margin" Value="0,6,0,6"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Background" Value="#111319"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#2A2F3A"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="PasswordBox">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="0"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource AccentGradient}"/>
+                                <Setter TargetName="Bd" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect Color="#00D1FF" BlurRadius="12" ShadowDepth="0" Opacity="0.45"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Botón primario -->
+        <Style TargetType="Button" x:Key="PrimaryButton">
+            <Setter Property="Height" Value="46"/>
+            <Setter Property="Padding" Value="16,6"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Background" Value="{StaticResource AccentGradient}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="10" >
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Opacity" Value="0.95"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="RenderTransform">
+                                    <Setter.Value>
+                                        <ScaleTransform ScaleX="0.995" ScaleY="0.995"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Botón secundario (registro) -->
+        <Style TargetType="Button" x:Key="OutlineButton">
+            <Setter Property="Height" Value="42"/>
+            <Setter Property="Padding" Value="14,4"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="{StaticResource AccentGradient}"/>
+            <Setter Property="BorderThickness" Value="1.6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="10">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Opacity" Value="0.9"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <!-- Fondo con efectos tipo "tormenta" -->
+        <Ellipse HorizontalAlignment="Left" VerticalAlignment="Top" Width="600" Height="600" Margin="-200,-250,0,0" Opacity="0.14">
+            <Ellipse.Fill>
+                <RadialGradientBrush>
+                    <GradientStop Color="#6D00FF" Offset="0"/>
+                    <GradientStop Color="#00D1FF" Offset="1"/>
+                </RadialGradientBrush>
+            </Ellipse.Fill>
+        </Ellipse>
+
+        <Ellipse HorizontalAlignment="Right" VerticalAlignment="Bottom" Width="500" Height="500" Margin="0,0,-180,-200" Opacity="0.12">
+            <Ellipse.Fill>
+                <RadialGradientBrush>
+                    <GradientStop Color="#00142A" Offset="0"/>
+                    <GradientStop Color="#0C1B2E" Offset="1"/>
+                </RadialGradientBrush>
+            </Ellipse.Fill>
+        </Ellipse>
+
+        <!-- Panel central -->
+        <Border Width="420" Height="520" CornerRadius="16" Background="#0F1116" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="28" >
+            <StackPanel>
+                <!-- Logo estilo FORTNITE -->
+                <TextBlock Text="FORTNITE" FontSize="44" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" Margin="0,2,0,6">
+                    <TextBlock.Effect>
+                        <DropShadowEffect Color="#6D00FF" BlurRadius="14" ShadowDepth="0" Opacity="0.7"/>
+                    </TextBlock.Effect>
+                </TextBlock>
+
+                <TextBlock Text="Inicia sesión" FontSize="18" Foreground="#B7C3D6" HorizontalAlignment="Center" Margin="0,0,0,18"/>
+
+                <!-- Campos -->
+                <StackPanel Margin="0,6,0,0">
+                    <TextBlock Text="Usuario" Foreground="#9FB0C6" FontSize="12" Margin="6,6,0,2"/>
+                    <TextBox Style="{StaticResource InputTextBox}" x:Name="UsernameTextBox" Text="" />
+
+                    <TextBlock Text="Contraseña" Foreground="#9FB0C6" FontSize="12" Margin="6,12,0,2"/>
+                    <PasswordBox Style="{StaticResource InputPasswordBox}" x:Name="PasswordBox" />
+
+                    <TextBlock HorizontalAlignment="Right" Margin="0,8,2,0" Foreground="#9FB0C6" FontSize="12">
+                        <Hyperlink NavigateUri="#" Foreground="#00D1FF">¿Has olvidado tu contraseña?</Hyperlink>
+                    </TextBlock>
+                </StackPanel>
+
+                <!-- Botón iniciar -->
+                <Button x:Name="LoginButton" Click="LoginButton_Click" Content="INICIAR SESIÓN" Style="{StaticResource PrimaryButton}" Margin="0,18,0,10"/>
+
+                <!-- Separador -->
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,6,0,8">
+                    <Rectangle Fill="#2A2F3A" Height="1" Width="90" VerticalAlignment="Center" Margin="6"/>
+                    <TextBlock Text="O" Foreground="#7C8A9B" FontSize="12" VerticalAlignment="Center" Margin="8,0"/>
+                    <Rectangle Fill="#2A2F3A" Height="1" Width="90" VerticalAlignment="Center" Margin="6"/>
+                </StackPanel>
+
+                <!-- Registrarse -->
+                <Button x:Name="OpenRegisterButton" Click="OpenRegisterButton_Click" Content="REGISTRARSE" Style="{StaticResource OutlineButton}" HorizontalAlignment="Center" Width="220"/>
+
+                <!-- Pie con pequeño texto -->
+                <TextBlock Text="Conéctate y únete a la batalla" Foreground="#6E8398" FontSize="12" HorizontalAlignment="Center" Margin="0,18,0,0"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
